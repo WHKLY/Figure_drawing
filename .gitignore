@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+output_figure/
+
+input/*.csv
+input/*.txt
+
+.idea/
+.vscode/

@@ -1,0 +1,179 @@
+{
+  "time_axis": {
+    "candidates": [
+      {
+        "column": "ElapsedTime_S",
+        "kind": "elapsed",
+        "unit": "s",
+        "label": "Elapsed Time (s)"
+      },
+      {
+        "column": "ElapsedTime_ms",
+        "kind": "elapsed",
+        "unit": "ms",
+        "label": "Elapsed Time (s)"
+      },
+      {
+        "column": "Time_s",
+        "kind": "elapsed",
+        "unit": "s",
+        "label": "Elapsed Time (s)"
+      },
+      {
+        "column": "Timestamp",
+        "kind": "timestamp",
+        "unit": "ms",
+        "label": "Elapsed Time (s)"
+      },
+      {
+        "column": "Timestamp_ms",
+        "kind": "timestamp",
+        "unit": "ms",
+        "label": "Elapsed Time (s)"
+      },
+      {
+        "column": "Datetime",
+        "kind": "datetime",
+        "label": "Elapsed Time (s)"
+      }
+    ]
+  },
+  "column_rules": {
+    "force_plot_columns": [],
+    "force_skip_columns": [],
+    "state_keywords": [
+      "status",
+      "health",
+      "present",
+      "screenon",
+      "enabled",
+      "readok",
+      "setok",
+      "note",
+      "marker"
+    ],
+    "enum_keywords": [
+      "status",
+      "type",
+      "health",
+      "mode",
+      "state",
+      "stage",
+      "level",
+      "code",
+      "flag",
+      "marker"
+    ],
+    "binary_values": [0, 1],
+    "skip_boolean_text": true,
+    "skip_binary_numeric": true,
+    "skip_constant": true,
+    "skip_low_cardinality_integer": true,
+    "low_cardinality_unique_threshold": 8
+  },
+  "display_names": {
+    "BatteryPct_Float": "Battery Percentage",
+    "Current_uA": "Battery Current",
+    "BatteryTemp_C": "Battery Temperature",
+    "Voltage_mV": "Battery Voltage",
+    "Brightness": "Screen Brightness",
+    "TargetBrightness": "Target Brightness",
+    "CPU0_Freq_kHz": "CPU Frequency",
+    "Rx_Rate_Bps": "RX Rate",
+    "Tx_Rate_Bps": "TX Rate",
+    "NetTask_TotalDownloadBytes": "Task Download Total",
+    "NetTask_TotalUploadBytes": "Task Upload Total",
+    "NetTask_DownloadBytesDelta": "Task Download Delta",
+    "NetTask_UploadBytesDelta": "Task Upload Delta"
+  },
+  "unit_transforms": {
+    "Current_uA": {
+      "scale": 0.001,
+      "unit": "mA"
+    },
+    "ChargeCounter_uAh": {
+      "scale": 0.001,
+      "unit": "mAh"
+    },
+    "CPU0_Freq_kHz": {
+      "scale": 0.001,
+      "unit": "MHz"
+    },
+    "Tx_Rate_Bps": {
+      "scale": 0.0009765625,
+      "unit": "KB/s"
+    },
+    "Rx_Rate_Bps": {
+      "scale": 0.0009765625,
+      "unit": "KB/s"
+    },
+    "NetTask_TotalDownloadBytes": {
+      "scale": 9.5367431640625e-7,
+      "unit": "MB"
+    },
+    "NetTask_TotalUploadBytes": {
+      "scale": 9.5367431640625e-7,
+      "unit": "MB"
+    },
+    "NetTask_DownloadBytesDelta": {
+      "scale": 0.0009765625,
+      "unit": "KB/sample"
+    },
+    "NetTask_UploadBytesDelta": {
+      "scale": 0.0009765625,
+      "unit": "KB/sample"
+    }
+  },
+  "quick_check": {
+    "groups": [
+      {
+        "name": "battery_core",
+        "title": "Battery Core Quick Check",
+        "columns": [
+          "BatteryPct_Float",
+          "Current_uA",
+          "BatteryTemp_C",
+          "Voltage_mV"
+        ]
+      },
+      {
+        "name": "network_overview",
+        "title": "Network Quick Check",
+        "columns": [
+          "Rx_Rate_Bps",
+          "Tx_Rate_Bps",
+          "NetTask_DownloadBytesDelta",
+          "NetTask_TotalDownloadBytes"
+        ]
+      },
+      {
+        "name": "device_state",
+        "title": "Device State Quick Check",
+        "columns": [
+          "Brightness",
+          "TargetBrightness",
+          "CPU0_Freq_kHz"
+        ]
+      }
+    ],
+    "comparison_columns": [
+      "Current_uA",
+      "BatteryTemp_C",
+      "Rx_Rate_Bps",
+      "NetTask_TotalDownloadBytes",
+      "NetTask_DownloadBytesDelta"
+    ],
+    "report_rules": {
+      "min_rows": 20,
+      "brightness_tolerance": 15,
+      "download_delta_nonzero_ratio_warning": 0.05,
+      "rx_rate_nonzero_ratio_warning": 0.05
+    }
+  },
+  "plot_style": {
+    "figsize": [10, 5],
+    "dpi": 150,
+    "linewidth": 1.5,
+    "grid": true
+  }
+}
